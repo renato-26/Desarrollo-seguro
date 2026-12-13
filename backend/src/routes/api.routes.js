@@ -13,6 +13,11 @@ export function createApiRoutes(checkDatabase, db, environment = 'dev') {
   router.get('/auth/me', loadOptionalSession(db), auth.me);
   router.post('/auth/login', checkSameOriginWrite, auth.login);
   router.post('/auth/logout', checkSameOriginWrite, loadOptionalSession(db), auth.logout);
+  // SHA de la imagen que atiende al navegador; no exponer secretos.
+  router.get('/version', (_req, res) => {
+    const commit = process.env.APP_COMMIT_SHA || '';
+    return res.json({ commit: /^[0-9a-f]{40}$/.test(commit) ? commit : null });
+  });
   router.get('/health', createHealthController(checkDatabase));
   router.get('/restaurantes', catalog.list);
   router.get('/restaurantes/:id/carta', catalog.menu);

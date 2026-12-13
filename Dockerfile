@@ -6,7 +6,9 @@ COPY frontend ./frontend
 RUN npm run build
 
 FROM node:24-alpine AS runtime
+ARG VCS_REF=unknown
 ENV NODE_ENV=production
+ENV APP_COMMIT_SHA=${VCS_REF}
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force

@@ -1,0 +1,28 @@
+diff --git a/backend/src/routes/api.routes.js b/backend/src/routes/api.routes.js
+--- a/backend/src/routes/api.routes.js
++++ b/backend/src/routes/api.routes.js
+@@ -13,6 +13,11 @@
+   router.get('/auth/me', loadOptionalSession(db), auth.me);
+   router.post('/auth/login', checkSameOriginWrite, auth.login);
+   router.post('/auth/logout', checkSameOriginWrite, loadOptionalSession(db), auth.logout);
++  // SHA de la imagen que atiende al navegador; no exponer secretos.
++  router.get('/version', (_req, res) => {
++    const commit = process.env.APP_COMMIT_SHA || '';
++    return res.json({ commit: /^[0-9a-f]{40}$/.test(commit) ? commit : null });
++  });
+   router.get('/health', createHealthController(checkDatabase));
+   router.get('/restaurantes', catalog.list);
+   router.get('/restaurantes/:id/carta', catalog.menu);
+diff --git a/Dockerfile b/Dockerfile
+--- a/Dockerfile
++++ b/Dockerfile
+@@ -6,7 +6,9 @@
+ RUN npm run build
+ 
+ FROM node:24-alpine AS runtime
++ARG VCS_REF=unknown
+ ENV NODE_ENV=production
++ENV APP_COMMIT_SHA=${VCS_REF}
+ WORKDIR /app
+ COPY package.json package-lock.json ./
+ RUN npm ci --omit=dev && npm cache clean --force
