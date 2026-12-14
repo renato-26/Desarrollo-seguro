@@ -18,6 +18,7 @@ pipeline {
   stages {
     stage('Obtener commit') {
       steps {
+        deleteDir()
         checkout scm
         sh 'mkdir -p reports/eva4; git rev-parse --verify HEAD > reports/eva4/commit.txt'
         script { env.RELEASE_SHA = readFile('reports/eva4/commit.txt').trim() }

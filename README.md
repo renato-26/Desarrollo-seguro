@@ -1,4 +1,82 @@
-﻿# pnkSecurity — EVA 3
+# pnkSecurity — Evaluación 4
+
+## Programación Segura (CI3064)
+
+**Integrantes:** Sebastián y Renato.
+
+**Rama:** eva4/jenkins-integracion.
+
+## Arquitectura
+
+React, Node.js Express MVC, PostgreSQL, Docker,
+Jenkins, AWS ECR, RDS, ALB, Auto Scaling y Cloudflare.
+
+## Automatización
+
+- Jenkinsfile versionado.
+- Agente Linux con Node.js 24 y Docker.
+- Análisis estático de seguridad.
+- Auditoría de dependencias.
+- Pruebas unitarias, integración y E2E.
+- PostgreSQL QA desechable.
+- Registro de eventos de autenticación.
+- Identificación del commit publicado.
+- Scripts de despliegue y rollback.
+- Script de medición de continuidad.
+
+## Instalación y pruebas locales
+
+    npm ci
+    npm test
+    node scripts/eva4/security-gate.mjs
+    npm audit --audit-level=high
+
+## Jenkins
+
+Proyecto: pnksecurity-eva4.
+
+Agente: pnk-eva4-runner.
+
+Etiqueta: pnk-eva4-linux-node24-docker.
+
+Dockerfile: infrastructure/jenkins/Dockerfile.agent.
+
+Construcción del agente:
+
+    docker build -f infrastructure/jenkins/Dockerfile.agent -t pnk-eva4-agent:local .
+
+DEPLOY_QA=false permite ejecutar las etapas locales sin AWS.
+
+## Seguridad OWASP ASVS 5.0.0
+
+- Validación de entradas.
+- Consultas parametrizadas.
+- Autorización.
+- Autenticación y sesiones.
+- Manejo seguro de errores.
+- Registro de eventos.
+
+## Estado de verificación
+
+60 pruebas unitarias aprobadas previamente.
+Control estático verificado sobre 31 archivos.
+Jenkins instalado y agente conectado mediante WebSocket.
+
+Las ejecuciones de bloqueo y corrección en Jenkins,
+el despliegue AWS y la continuidad requieren evidencia
+de ejecución real.
+
+## Documentación
+
+- [Guía EVA 4](docs/EVA4-guia-inicial.md)
+- Jenkinsfile
+- scripts/eva4/
+- infrastructure/jenkins/
+- tests/
+
+## Documentación histórica EVA 3
+
+# pnkSecurity — EVA 3
 
 Aplicación React + Vite, Express MVC y PostgreSQL. Rama de trabajo: `feature/fullstack-mvc`.
 
